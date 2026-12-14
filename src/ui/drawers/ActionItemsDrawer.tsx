@@ -147,7 +147,7 @@ function Item({ item, from, now }: { item: ActionItem; from?: { id: string; name
   const [expanded, setExpanded] = useState(false);
   const long = item.details.split("\n").length > 6 || item.details.length > 400;
   return (
-    <li className={`border-[3px] border-line bg-paper px-3 py-2 shadow-[0_3px_0_rgba(36,26,46,0.35)] ${item.waiting ? "outline outline-[3px] outline-orange" : ""}`}>
+    <li className={`border-[3px] border-line bg-paper px-3 py-2  ${item.waiting ? "outline outline-[3px] outline-orange" : ""}`}>
       <div className="flex items-start gap-2">
         <b className="flex-1 text-[15px]">{item.title}</b>
         {item.waiting && <span className="chip shrink-0 text-[11px]" style={{ background: "#fff1d6" }}>waiting</span>}

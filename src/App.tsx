@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { OfficeCanvas } from "./office/OfficeCanvas";
+import { IsoCanvas } from "./iso/IsoCanvas";
 import { watchNeedsInput } from "./store/alerts";
 import { connectOffice, useOffice } from "./store/office";
 import { ui, useUi } from "./store/ui";
@@ -72,7 +72,7 @@ export function App() {
 
   return (
     <>
-      <OfficeCanvas />
+      <IsoCanvas />
       <ConnectionBanner />
       {ready && (
         <>

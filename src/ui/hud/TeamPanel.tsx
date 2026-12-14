@@ -23,19 +23,19 @@ function AgentCard({ a, focused, n, now }: { a: AgentView; focused: boolean; n: 
         <Portrait color={a.config.color} lead={a.config.isLead} />
       </div>
       <div className="flex min-w-0 items-baseline gap-1.5">
-        <b className="text-[17px]">{a.config.name}</b>
-        <span className="truncate text-[13px] text-muted">
+        <b className="text-[15px]">{a.config.name}</b>
+        <span className="truncate text-[11px] text-muted">
           {a.config.role} · {CLI_LABEL[a.config.cli]}{a.config.model ? ` · ${a.config.model}` : ""}
         </span>
-        <span className="kbd ml-auto px-1 text-[13px] leading-none">{n}</span>
+        <span className="kbd ml-auto shrink-0 px-1 text-[13px] leading-none">{n}</span>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <StateChip state={a.status.state} />
-        <span className="font-term text-[16px] text-muted">{ago(a.status.stateSince, now)}</span>
+        <span className="font-term text-[12px] text-muted">{ago(a.status.stateSince, now)}</span>
         {a.config.mode === "local" && <span className="chip text-[11px]">local</span>}
         {items > 0 && (
           <span className="chip bg-yellow text-[11px]" title="Action items from this agent. Open Action items in the top bar.">
-            {items} for you
+            {items} ask
           </span>
         )}
         {blocked > 0 && (
@@ -44,12 +44,12 @@ function AgentCard({ a, focused, n, now }: { a: AgentView; focused: boolean; n: 
           </span>
         )}
       </div>
-      <div className={`col-span-2 mt-1 truncate text-[13px] ${task || needs ? "" : "text-muted"}`}>
+      <div className={`col-span-2 mt-1 truncate text-[12px] ${task || needs ? "" : "text-muted"}`}>
         {needs ? (
           <span className="text-red">{a.status.note}</span>
         ) : task ? (
           <>
-            <span className="mr-1 font-term text-[16px] text-muted">{task.id}</span>
+            <span className="mr-1 font-term text-[12px] text-muted">{task.id}</span>
             {task.title}
           </>
         ) : (
@@ -71,12 +71,12 @@ export function TeamPanel() {
     // The section reserves the column; only its header and cards take the pointer, so the office
     // below the last card can still be dragged, hovered and clicked.
     <section aria-label="Team" className="pointer-events-none fixed bottom-[250px] left-4 top-[74px] z-10 flex w-[280px] flex-col gap-2">
-      <div className="pointer-events-auto flex items-center justify-between px-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-snow [text-shadow:0_2px_0_#241a2e]">
+      <div className="pointer-events-auto flex items-center justify-between px-1 text-[13px] text-snow">
         <span>
           Team · {team.length}
-          {needs > 0 && <span className="ml-2 text-yellow">{needs} need you</span>}
+          {needs > 0 && <span className="ml-2 text-warn">{needs} need you</span>}
         </span>
-        <button className="btn px-2 text-[12px] normal-case tracking-normal text-ink [text-shadow:none]" onClick={() => ui.openSettings("team")}>
+        <button className="btn px-2 text-[12px] normal-case tracking-normal text-ink " onClick={() => ui.openSettings("team")}>
           + Agent
         </button>
       </div>

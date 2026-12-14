@@ -1,12 +1,8 @@
-# JSM HQ
+# PH4NT0M HQ
 
-**Run a team of AI coding agents on your repo, and watch them work in a pixel-art office.**
+**Run a team of AI coding agents on your repo, and watch them work the night shift as phantoms in an isometric pixel office.**
 
-[![npm](https://img.shields.io/npm/v/@therealjsmastery/jsm-hq?color=cb3837&label=npm)](https://www.npmjs.com/package/@therealjsmastery/jsm-hq)
-[![license](https://img.shields.io/npm/l/@therealjsmastery/jsm-hq)](LICENSE)
-[![node](https://img.shields.io/node/v/@therealjsmastery/jsm-hq)](https://nodejs.org)
-
-![The JSM HQ office: a lead and two developers at their desks, the task board on the wall, pull requests on the board and the review gate on the belt](docs/images/office.png)
+![The PH4NT0M HQ office at night: the lead phantom at its desk, the plan on the wall, workers in their bays, and pull requests riding the belt to the review gate](docs/images/office.png)
 
 One **lead** agent plans the work and hands out tasks. Each **worker** gets its own desk, its own copy of your repo and its own Docker Sandbox, then opens a pull request. You see it all happen: the plan on the wall, agents at their desks, PRs moving through review.
 
@@ -22,17 +18,26 @@ Agents run **Claude Code** or **Codex**. Everything runs on your machine.
 
 ## Quick start
 
-From inside a git repo that has a GitHub remote:
+PH4NT0M HQ isn't on npm, so install the command from this folder once (needs Node.js 20+ and pnpm):
 
 ```bash
-npx @therealjsmastery/jsm-hq@latest
+cd ph4nt0m-hq            # the folder with this code
+pnpm install
+npm pack                 # builds it and writes ph4nt0m-hq-<version>.tgz
+npm install -g ./ph4nt0m-hq-*.tgz
+```
+
+Then, from inside a git repo that has a GitHub remote:
+
+```bash
+ph4nt0m-hq
 ```
 
 HQ opens in your browser and walks you through the rest:
 
 1. **Welcome:** name the project and pick a lead and workers (Claude Code or Codex for each).
 2. **Setup checklist:** anything missing on your machine is listed with the command to fix it.
-3. **Start team** in the top bar, then message the lead, for example: *"Plan two small tasks for Dwight and assign the first one."*
+3. **Start team** in the top bar, then message the lead, for example: *"Plan two small tasks for Echo and assign the first one."*
 
 **First time?** The [getting-started guide](docs/getting-started.md) takes you from a fresh machine to a working team in about 15 minutes, on macOS, Linux and Windows.
 
@@ -41,19 +46,29 @@ HQ opens in your browser and walks you through the rest:
 ```bash
 mkdir hq-test && cd hq-test
 git init -b main && echo "# HQ test" > README.md && git add . && git commit -m init
-npx @therealjsmastery/jsm-hq@latest
+ph4nt0m-hq
 ```
+
+To see the office without any agents, run `pnpm dev` in this folder: it opens a demo with fake data.
 
 ### Options
 
 ```
-jsm-hq --repo <path>   the repo to manage (default: current folder)
-       --port <n>      HQ port (default: 7420)
-       --no-open       don't open the browser
-       --version, --help
+ph4nt0m-hq --repo <path>   the repo to manage (default: current folder)
+           --port <n>      HQ port (default: 7420)
+           --no-open       don't open the browser
+           --version, --help
 ```
 
-Use it often? `npm install -g @therealjsmastery/jsm-hq`, then run `jsm-hq` in any repo.
+### Looks
+
+Pick one in **Settings → Project → Look**. It changes the office and the panels, in your browser only.
+
+| Look | Feel |
+| --- | --- |
+| **Night shift** (default) | Navy and gold, after dark |
+| **Ghostlight** | Teal and mint, with warm lamps |
+| **Daybreak** | Bright daytime office |
 
 ## Requirements
 
@@ -88,7 +103,7 @@ More detail on workspaces, sandboxes, MCP servers, app variables and what HQ sav
 
 | Problem | Fix |
 | --- | --- |
-| A setup check shows "!" but the tool works | You may be on an old HQ. Run `npx @therealjsmastery/jsm-hq@latest` (npx can keep an old version cached). |
+| A setup check shows "!" but the tool works | You may be running an older build. Pack and install again (see [Quick start](#quick-start)). |
 | Start fails: "network policy has not been initialized" | A new Docker Sandboxes install needs a base policy once: `sbx policy init balanced`. |
 | Agents fail to start with a sign-in error | Your Docker sign-in expired. Run `sbx login`, then **Check again** in the setup checklist. |
 | Agents can't push or open PRs | Run `sbx secret set github --command "gh auth token"`, and check the repo has a GitHub `origin`. |
@@ -97,17 +112,19 @@ More detail on workspaces, sandboxes, MCP servers, app variables and what HQ sav
 | An agent's state never changes | The sandbox can't reach HQ. `sbx policy ls` should show `localhost:<port>` and `host.docker.internal:<port>` allowed; HQ adds them on start. |
 | "Port 7420 is in use" | Another HQ is running. Stop it, or use `--port 7421`. |
 | Windows: `listen EACCES` on start | Windows reserved that port. Use `--port 8420`. |
-| `posix_spawnp failed` when opening a terminal | Run `npx clear-npx-cache`, then `npx @therealjsmastery/jsm-hq@latest`. |
+| `posix_spawnp failed` when opening a terminal | Reinstall the command (see [Quick start](#quick-start)); its install step fixes the terminal helper. |
 
-**Remove a project:** delete each agent in Settings → Team (this removes its sandbox and, if you choose, its folder), then delete `~/.jsmhq/<project>`.
+**Remove a project:** delete each agent in Settings → Team (this removes its sandbox and, if you choose, its folder), then delete `~/.ph4nt0m-hq/<project>`.
 
 ## Docs
 
 - [Getting started](docs/getting-started.md): install everything and run your first team.
 - [How it works](docs/how-it-works.md): workspaces, sandboxes, GitHub, MCP, settings and files.
-- [Contributing](CONTRIBUTING.md): run HQ from source and release it.
-- [Security](SECURITY.md): report a vulnerability privately.
+- [Contributing](CONTRIBUTING.md): run HQ from source.
+- [Security](SECURITY.md): what to watch for, since HQ runs agents on your machine.
 
-## License
+## Credits and license
 
-Code: [MIT](LICENSE). The JSM HQ name and logo are not covered by the license; see [TRADEMARKS.md](TRADEMARKS.md).
+PH4NT0M HQ is based on [JSM HQ](https://github.com/jsmastery-pro/jsm-hq) by JavaScript Mastery. It has its own name, office and looks, and is not made, endorsed or supported by JavaScript Mastery.
+
+Code: [MIT](LICENSE), original copyright JavaScript Mastery. See [TRADEMARKS.md](TRADEMARKS.md) for the names.

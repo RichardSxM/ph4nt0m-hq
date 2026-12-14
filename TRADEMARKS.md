@@ -1,17 +1,7 @@
 # Trademarks
 
-The code in this repository is MIT licensed (see `LICENSE`). The license covers the code only.
+PH4NT0M HQ is a fork of [JSM HQ](https://github.com/jsmastery-pro/jsm-hq). The code is MIT licensed (see `LICENSE`); the license covers the code only.
 
-The names **JSM HQ**, **JavaScript Mastery** and **JSM**, and their logos, are trademarks of JavaScript Mastery. The MIT license does not give you any right to use them.
+**JSM HQ**, **JavaScript Mastery** and **JSM**, and their logos, are trademarks of JavaScript Mastery. They are used here only to say where this project comes from. JavaScript Mastery did not make this version and does not endorse or support it.
 
-**You may:**
-
-- Say that your project is based on, forked from or works with JSM HQ.
-- Use the name in plain text to refer to this project, for example in a blog post or a talk.
-
-**Please don't:**
-
-- Publish a fork, package or hosted service under the name JSM HQ, or a name or logo that could be confused with it.
-- Suggest that JavaScript Mastery made, endorses or supports your version.
-
-If you publish a fork, give it a different name and logo. Questions: open an issue on the repository.
+If you change or share this project, keep `LICENSE`, and don't use those names or logos for your version.

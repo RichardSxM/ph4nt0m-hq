@@ -91,7 +91,7 @@ export function DrawerHost() {
   if (drawer?.kind === "boards")
     return (
       <div
-        className="fixed inset-0 z-30 grid place-items-center bg-[rgba(36,26,46,0.55)] p-4"
+        className="fixed inset-0 z-30 grid place-items-center bg-[rgba(3,6,18,0.7)] p-4"
         role="dialog"
         aria-modal="true"
         aria-label="Boards"

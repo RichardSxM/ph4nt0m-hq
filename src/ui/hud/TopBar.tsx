@@ -4,15 +4,13 @@ import { ui, useUi } from "../../store/ui";
 
 const SPEEDS: SimSpeed[] = [1, 2, 4];
 
+/** The PH4NT0M mark: a pixel phantom with a lit face. */
 function Logo() {
   return (
-    <svg className="h-[30px] w-[30px] shrink-0" viewBox="0 0 10 10" shapeRendering="crispEdges" aria-hidden>
-      <rect x="1" y="1" width="8" height="8" fill="#241a2e" />
-      <rect x="2" y="2" width="6" height="6" fill="#29adff" />
-      <rect x="3" y="3" width="1" height="2" fill="#fff6e9" />
-      <rect x="6" y="3" width="1" height="2" fill="#fff6e9" />
-      <rect x="3" y="6" width="4" height="1" fill="#1d2b53" />
-      <rect x="4" y="0" width="2" height="1" fill="#ffec27" />
+    <svg className="h-[28px] w-[28px] shrink-0" viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden>
+      <path d="M4 0h4v1h2v2h1v8h-1v1H9v-1H8v-1H7v1H5v-1H4v1H3v1H2v-1H1V3h1V1h2z" fill="#ffc53d" />
+      <path d="M3 4h2v3H3zM7 4h2v3H7z" fill="#0a1230" />
+      <path d="M4 4h1v1H4zM8 4h1v1H8z" fill="#ffffff" />
     </svg>
   );
 }
@@ -37,36 +35,34 @@ export function TopBar() {
   const sandboxes = snap.config.team.filter((a) => a.mode === "sandbox" && runningIds.has(a.id)).length;
   const local = snap.config.team.filter((a) => a.mode === "local" && runningIds.has(a.id)).length;
   const boards = [...snap.boards].sort((a, b) => a.order - b.order);
-  const active = boards.filter((b) => b.status === "active");
   const openPrs = snap.pullRequests.filter((p) => !p.merged && !p.closed).length;
 
   return (
     <header className="panel fixed left-4 right-4 top-[10px] z-10 flex h-[50px] items-center gap-3 px-3 xl:gap-4">
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-2.5 2xl:min-w-0 2xl:shrink">
         <Logo />
-        <b className="whitespace-nowrap text-[22px] font-bold tracking-[0.02em]">JSM HQ</b>
+        <b className="shrink-0 whitespace-nowrap text-[20px]">PH4NT0M HQ</b>
         {!live && (
-          <span className="chip shrink-0 text-[12px]" style={{ ["--c" as string]: "#ffec27" }} title="Running on mock data. Start the real HQ with `pnpm dev:hq`.">
-            Demo data
+          <span className="chip shrink-0 text-[12px]" style={{ ["--c" as string]: "#ffc53d" }} title="Running on mock data. Start the real HQ with `pnpm dev:hq`.">
+            Demo
           </span>
         )}
-        <span className="truncate text-[16px] text-muted">
+        <span className="hidden truncate text-[13px] text-muted 2xl:inline">
           — <em className="font-semibold not-italic text-ink">{snap.config.project.name}</em>{" "}
-          <span className="font-term text-[17px]">{snap.config.project.repo}</span>
+          <span className="font-term text-[12px]">{snap.config.project.repo}</span>
         </span>
       </div>
       <div className="flex-1" />
 
       {/* Below 1280px the view controls step aside so the actions stay reachable; zoom keeps wheel and +/-. */}
-      <label className="hidden items-center gap-2 text-[14px] xl:flex">
-        <span className="hidden whitespace-nowrap text-muted 2xl:inline">Plan wall</span>
+      <label className="hidden items-center gap-2 text-[12px] xl:flex">
         <select
-          className="field w-[190px] py-0 text-[14px]"
+          className="field w-[132px] py-0 text-[12px]"
           value={planBoardId ?? ""}
           onChange={(e) => ui.showBoardOnWall(e.target.value || null)}
           aria-label="Board shown on the plan wall"
         >
-          <option value="">First active ({active[0]?.title ?? "none"})</option>
+          <option value="">Active board</option>
           {boards.map((b) => (
             <option key={b.id} value={b.id}>
               {b.title} · {b.status}
@@ -78,7 +74,7 @@ export function TopBar() {
       {hasDev && (
         <div className="hidden items-center gap-1.5 xl:flex" role="group" aria-label="Simulation speed">
           {SPEEDS.map((s) => (
-            <button key={s} className="btn px-2 text-[14px]" aria-pressed={speed === s} onClick={() => officeActions.setSpeed(s)}>
+            <button key={s} className="btn px-2 text-[12px]" aria-pressed={speed === s} onClick={() => officeActions.setSpeed(s)}>
               {s}x
             </button>
           ))}
@@ -95,7 +91,7 @@ export function TopBar() {
       </div>
 
       <div
-        className="hidden items-center gap-2 whitespace-nowrap border-[3px] border-line bg-navy px-2.5 py-0.5 text-[15px] text-snow lg:flex"
+        className="hidden items-center gap-2 whitespace-nowrap rounded border border-line bg-navy px-2.5 py-1 text-[12px] text-snow lg:flex"
         title="Each agent runs in its own isolated Docker Sandbox (microVM)"
       >
         <span>
@@ -105,32 +101,32 @@ export function TopBar() {
       </div>
 
       {live && stopped.length > 0 && (
-        <button className="btn text-[14px]" onClick={() => stopped.forEach((a) => officeActions.startAgent(a.agentId))}>
+        <button className="btn text-[12px]" onClick={() => stopped.forEach((a) => officeActions.startAgent(a.agentId))}>
           Start {stopped.length === snap.agents.length ? "team" : `${stopped.length} stopped`}
         </button>
       )}
       {live && (
-        <button className="btn text-[14px]" onClick={() => ui.openSetup()} title="Setup checklist">
+        <button className="btn text-[12px]" onClick={() => ui.openSetup()} title="Setup checklist">
           Setup{setupIssues ? ` · ${setupIssues}` : " ✓"}
         </button>
       )}
       <div className="flex gap-1.5">
         <button
-          className={`btn text-[14px] ${attention ? "bg-yellow" : ""}`}
+          className={`btn text-[12px] ${attention ? "bg-yellow" : ""}`}
           aria-pressed={drawerKind === "actions"}
           onClick={() => toggle("actions", ui.openActions)}
           title="Everything waiting on you"
         >
           Action items{attention ? ` · ${attention}` : ""}
         </button>
-        <button className="btn text-[14px]" aria-pressed={drawerKind === "boards"} onClick={() => toggle("boards", () => ui.openBoards(planBoardId ?? undefined))}>
+        <button className="btn text-[12px]" aria-pressed={drawerKind === "boards"} onClick={() => toggle("boards", () => ui.openBoards(planBoardId ?? undefined))}>
           Boards
         </button>
-        <button className="btn whitespace-nowrap text-[14px]" aria-pressed={drawerKind === "prs"} onClick={() => toggle("prs", ui.openPrs)}>
+        <button className="btn whitespace-nowrap text-[12px]" aria-pressed={drawerKind === "prs"} onClick={() => toggle("prs", ui.openPrs)}>
           PRs{openPrs ? ` · ${openPrs}` : ""}
         </button>
         <button
-          className="btn text-[14px]"
+          className="btn text-[12px]"
           aria-pressed={drawerKind === "terminal"}
           onClick={() => toggle("terminal", ui.openTerminal)}
           title="Your own shell on this machine: the repo, an agent's folder or any folder"
@@ -138,10 +134,10 @@ export function TopBar() {
           Terminal
         </button>
       </div>
-      <button className="btn text-[14px]" onClick={() => ui.openSettings("team")}>
+      <button className="btn text-[12px]" onClick={() => ui.openSettings("team")}>
         Settings
       </button>
-      <button className="btn hidden text-[14px] xl:block" aria-pressed={debugOpen} onClick={() => ui.toggleDebug()} title="Debug panel (D)">
+      <button className="btn hidden text-[12px] xl:block" aria-pressed={debugOpen} onClick={() => ui.toggleDebug()} title="Debug panel (D)">
         Debug
       </button>
     </header>

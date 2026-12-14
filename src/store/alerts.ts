@@ -1,11 +1,11 @@
 // Tells the user when an agent starts waiting on them (state "needs-input": a question in its
 // terminal, a website access request, a trust prompt), even when HQ isn't the window they're
 // looking at: a short chime, and a count in the tab title. The sound is a per-browser choice,
-// like the font, so it's saved in localStorage, not in .jsmhq/config.json.
+// like the font, so it's saved in localStorage, not in .ph4nt0m-hq/config.json.
 
 import { useOffice } from "./office";
 
-const KEY = "jsmhq.sound";
+const KEY = "ph4nt0m-hq.sound";
 /** Two agents asking within this window ring once. */
 const COOLDOWN_MS = 3000;
 

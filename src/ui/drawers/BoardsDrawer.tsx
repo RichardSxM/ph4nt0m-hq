@@ -89,7 +89,7 @@ function TaskCard({ task }: { task: Task }) {
   const workers = snap?.config.team.filter((a) => !a.isLead) ?? [];
   const blockedBy = task.needs.filter((n) => snap?.tasks.find((t) => t.id === n)?.status !== "done");
   return (
-    <div className={`border-2 border-line px-2 py-1.5 shadow-[0_3px_0_rgba(36,26,46,0.35)] ${task.status === "done" ? "bg-cream-2 text-muted" : "bg-paper"}`}>
+    <div className={`border-2 border-line px-2 py-1.5  ${task.status === "done" ? "bg-cream-2 text-muted" : "bg-paper"}`}>
       <div className="font-term text-[16px] leading-none text-muted">
         {task.id}
         {task.prNumber && <span className="ml-1.5">#{task.prNumber}</span>}

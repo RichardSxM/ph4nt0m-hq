@@ -72,7 +72,7 @@ export function mockSbx(team: AgentConfig[], project: string): SbxState {
         ...a.sandbox.deny.map((r) => rule("deny", r)),
       ],
       keys: a.isLead ? [] : ["openai"],
-      envFile: { path: `~/.jsmhq/${slug(project)}/${a.id}.env`, exists: !a.isLead },
+      envFile: { path: `~/.ph4nt0m-hq/${slug(project)}/${a.id}.env`, exists: !a.isLead },
       syncError: null,
       // Demo: the first two workers' sandboxes blocked a few things (claude.ai connectors, docs sites),
       // so Action items shows "Allow all blocked sites" across agents.
@@ -87,7 +87,7 @@ export function mockSbx(team: AgentConfig[], project: string): SbxState {
 }
 
 export function mockSession(project: string, agentId: string): SessionInfo {
-  return { state: "running", detail: null, workspace: `~/.jsmhq/${slug(project)}/${agentId}`, sandbox: { cpus: 8, memoryGb: 8 } };
+  return { state: "running", detail: null, workspace: `~/.ph4nt0m-hq/${slug(project)}/${agentId}`, sandbox: { cpus: 8, memoryGb: 8 } };
 }
 
 export class World {

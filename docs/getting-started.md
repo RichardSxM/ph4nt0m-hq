@@ -1,4 +1,4 @@
-# Getting started with JSM HQ
+# Getting started with PH4NT0M HQ
 
 This guide takes you from a fresh machine to a team of AI agents working on your repo. It takes about 15 minutes, most of it installing tools. You only do it once.
 
@@ -104,15 +104,24 @@ Tip: add a short `plan.md` (stack, features, phases) and push it before starting
 
 ## 6. Run HQ
 
-From your project's folder:
+Install the command once, from the folder with the PH4NT0M HQ code (needs [pnpm](https://pnpm.io/installation)):
 
 ```bash
-npx @therealjsmastery/jsm-hq@latest
+cd ph4nt0m-hq            # the folder with this code
+pnpm install
+npm pack                 # builds it and writes ph4nt0m-hq-<version>.tgz
+npm install -g ./ph4nt0m-hq-*.tgz
 ```
 
-`@latest` makes sure npx doesn't reuse an old version it cached. HQ opens your browser. If it doesn't, open the `http://127.0.0.1:7420/?token=…` link printed in the terminal.
+Then, from your project's folder:
 
-- **Welcome:** name the project, pick a lead and workers (Claude Code or Codex for each) and a review tool. Optionally pick your stack (frameworks, auth, payments, database, analytics, security): agents then get those tools' agent skills and know what the project uses. This is saved to `.jsmhq/config.json` in your repo.
+```bash
+ph4nt0m-hq
+```
+
+HQ opens your browser. If it doesn't, open the `http://127.0.0.1:7420/?token=…` link printed in the terminal.
+
+- **Welcome:** name the project, pick a lead and workers (Claude Code or Codex for each) and a review tool. Optionally pick your stack (frameworks, auth, payments, database, analytics, security): agents then get those tools' agent skills and know what the project uses. This is saved to `.ph4nt0m-hq/config.json` in your repo.
 - **Setup checklist:** anything still missing shows here with a **Copy** button and, for safe commands, **Run in terminal**. Press **Check again** after fixing something.
 
 Leave the terminal running while you work. On macOS and Linux, agents keep running even if you close HQ; on Windows they stop with it (see [Windows](how-it-works.md#windows)).

@@ -1,22 +1,22 @@
 // UI font styles for panels, drawers, settings and agent terminals. The office
-// canvas keeps its pixel font. Saved per browser, not in .jsmhq/config.json,
+// canvas keeps its pixel font. Saved per browser, not in .ph4nt0m-hq/config.json,
 // because it's a personal choice, not a team setting.
 
 export type FontStyle = "pixel" | "clean" | "mono";
 
 export const FONT_STYLES: { id: FontStyle; label: string; hint: string }[] = [
-  { id: "pixel", label: "Pixel", hint: "Pixelify Sans, the game look" },
+  { id: "pixel", label: "Pixel", hint: "Departure Mono, the HQ look" },
   { id: "clean", label: "Clean", hint: "Inter, easiest to read" },
   { id: "mono", label: "Mono", hint: "JetBrains Mono, like a terminal" },
 ];
 
-const KEY = "jsmhq.font";
-export const FONT_EVENT = "jsmhq:font";
+const KEY = "ph4nt0m-hq.font";
+export const FONT_EVENT = "ph4nt0m-hq:font";
 
-/** Terminals need a monospace font: Pixel keeps VT323, Clean and Mono use JetBrains Mono. */
+/** Terminals need a monospace font: Pixel uses Departure Mono, Clean and Mono use JetBrains Mono. */
 export function terminalFont(font: FontStyle) {
   return font === "pixel"
-    ? { family: '"VT323", ui-monospace, Menlo, monospace', size: 19, lineHeight: 1.05, load: '19px "VT323"' }
+    ? { family: '"Departure Mono", ui-monospace, Menlo, monospace', size: 13, lineHeight: 1.2, load: '13px "Departure Mono"' }
     : { family: '"JetBrains Mono", ui-monospace, Menlo, monospace', size: 13, lineHeight: 1.2, load: '13px "JetBrains Mono"' };
 }
 

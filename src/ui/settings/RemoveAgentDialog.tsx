@@ -28,7 +28,7 @@ export function RemoveAgentDialog({ agent, onClose }: { agent: AgentConfig; onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-[rgba(36,26,46,0.55)] p-4" role="dialog" aria-modal="true" aria-label={`Remove ${agent.name}`}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[rgba(3,6,18,0.7)] p-4" role="dialog" aria-modal="true" aria-label={`Remove ${agent.name}`}>
       <div className="panel w-[min(560px,100%)] p-4">
         <h3 className="mb-1 text-[20px] font-bold">Remove {agent.name} from the team?</h3>
         <p className="mb-3 text-[13px] text-muted">Their session stops, and their unfinished tasks go back to the board.</p>

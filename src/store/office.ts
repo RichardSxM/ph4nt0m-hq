@@ -1,5 +1,5 @@
 // The office store: the only place that talks to the data source.
-// Components and the PixiJS scene read from here.
+// Components and the office scene read from here.
 
 import { create } from "zustand";
 import { createMockSource } from "../data/mock/mockSource";

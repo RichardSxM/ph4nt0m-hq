@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AgentState, ReviewState } from "../data/types";
-import { robotCanvases } from "../office/draw/robots";
 import { reviewStyle, stateStyle } from "../theme/tokens";
+import { drawPhantom } from "./phantomSprite";
 
 export function StateChip({ state, blink = true }: { state: AgentState; blink?: boolean }) {
   const st = stateStyle[state];
@@ -23,17 +23,12 @@ export function ReviewChip({ review, merged }: { review: ReviewState; merged?: b
   );
 }
 
-/** Pixel robot portrait drawn from the same sprite as the office. */
+/** Pixel portrait of an agent's phantom. */
 export function Portrait({ color, lead, size = 40 }: { color: string; lead: boolean; size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = ref.current;
-    const g = c?.getContext("2d");
-    if (!c || !g) return;
-    const src = robotCanvases(color, lead).front;
-    g.imageSmoothingEnabled = false;
-    g.clearRect(0, 0, 16, 16);
-    g.drawImage(src, 2, 1);
+    const g = ref.current?.getContext("2d");
+    if (g) drawPhantom(g, color, lead);
   }, [color, lead]);
   return (
     <canvas

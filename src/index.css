@@ -1,8 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/pixelify-sans/400.css";
-@import "@fontsource/pixelify-sans/600.css";
-@import "@fontsource/pixelify-sans/700.css";
-@import "@fontsource/vt323/400.css";
+@import "@fontsource/departure-mono/400.css";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
@@ -13,31 +10,31 @@
 @import "@xterm/xterm/css/xterm.css";
 
 @theme {
-  --color-ink: #241a2e; /* text */
-  --color-line: #241a2e; /* outlines and hard shadows */
-  --color-paper: #ffffff; /* inputs and inset sections */
-  --color-bevel: #ffffff; /* panel highlight */
-  --color-warn-soft: #fff1d6; /* notice and warning callouts */
-  --color-danger-soft: #ffe1ea; /* errors and destructive callouts */
-  --color-ok-soft: #dcf7e3; /* success callouts */
-  --color-warn: #a35d00; /* warning text */
-  --color-cream: #fff6e9;
-  --color-snow: #fff6e9; /* light text on dark plates, the same in every theme */
-  --color-cream-2: #f0dfc2;
-  --color-cream-3: #e2cba6;
-  --color-muted: #7d6b73;
-  --color-navy: #1d2b53;
-  --color-navy-2: #16213f;
-  --color-blue: #29adff;
-  --color-red: #ff004d;
-  --color-orange: #ffa300;
-  --color-green: #00e436;
-  --color-lav: #83769c;
-  --color-yellow: #ffec27;
-  --color-pink: #ff77a8;
-  --color-grass: #4a8f3d;
-  --font-ui: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
-  --font-term: "VT323", ui-monospace, Menlo, Consolas, monospace;
+  --color-ink: #e8effc; /* text */
+  --color-line: #3a5590; /* outlines and hard shadows */
+  --color-paper: #111d3d; /* inputs and inset sections */
+  --color-bevel: transparent; /* panel highlight */
+  --color-warn-soft: #33290f; /* notice and warning callouts */
+  --color-danger-soft: #3d1428; /* errors and destructive callouts */
+  --color-ok-soft: #0f3527; /* success callouts */
+  --color-warn: #ffc861; /* warning text */
+  --color-cream: #0c1530;
+  --color-snow: #e8effc; /* light text on dark plates, the same in every theme */
+  --color-cream-2: #16234a;
+  --color-cream-3: #1d2d5c;
+  --color-muted: #93a6cf;
+  --color-navy: #0f1d45;
+  --color-navy-2: #0a1430;
+  --color-blue: #4c9dff;
+  --color-red: #ff5470;
+  --color-orange: #ff9d3d;
+  --color-green: #3ddc84;
+  --color-lav: #8d9ac4;
+  --color-yellow: #ffc53d;
+  --color-pink: #ff8fb8;
+  --color-grass: #070c1c;
+  --font-ui: "Departure Mono", ui-monospace, Menlo, monospace;
+  --font-term: "Departure Mono", ui-monospace, Menlo, monospace;
 }
 
 /* Font styles (Settings → Project → Font). The office canvas and terminal keep their pixel fonts. */
@@ -49,7 +46,7 @@ html[data-font="mono"] {
   --font-ui: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --font-term: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-/* VT323 is small for its size; keep data text the same visual size in the other fonts. */
+/* Keep data text the same visual size in the other fonts. */
 html[data-font] .font-term {
   font-size-adjust: 0.42;
 }
@@ -76,75 +73,69 @@ html[data-font] .font-term {
 }
 
 @layer components {
-  /* Chunky game panel: ink outline, light bevel, hard drop shadow (no blur) */
   .panel {
     background: var(--color-cream);
-    border: 3px solid var(--color-line);
-    box-shadow:
-      inset -3px -3px 0 var(--color-cream-2),
-      inset 3px 3px 0 var(--color-bevel),
-      0 4px 0 rgba(36, 26, 46, 0.45);
+    border: 1.5px solid var(--color-line);
+    border-radius: 5px;
+    box-shadow: 0 10px 24px rgba(2, 5, 16, 0.5);
+  }
+  .panel .panel {
+    background: var(--color-paper);
+    box-shadow: none;
   }
   .panel-dark {
-    background: rgba(29, 43, 83, 0.94);
+    background: var(--color-cream);
     color: var(--color-snow);
-    border: 3px solid var(--color-line);
-    box-shadow:
-      inset -3px -3px 0 rgba(0, 0, 0, 0.25),
-      inset 3px 3px 0 rgba(255, 255, 255, 0.08),
-      0 4px 0 rgba(36, 26, 46, 0.45);
+    border: 1.5px solid var(--color-line);
+    border-radius: 5px;
+    box-shadow: 0 10px 24px rgba(2, 5, 16, 0.5);
   }
   .btn {
     cursor: pointer;
-    border: 3px solid var(--color-line);
-    background: var(--color-cream);
-    padding: 1px 10px;
-    font-weight: 600;
-    box-shadow:
-      inset -2px -2px 0 var(--color-cream-3),
-      0 3px 0 var(--color-line);
-    transition: transform 0.06s;
+    border: 1.5px solid var(--color-line);
+    border-radius: 4px;
+    background: var(--color-paper);
+    padding: 3px 10px;
     white-space: nowrap;
   }
   .btn:hover {
-    background: var(--color-paper);
+    background: var(--color-cream-3);
+    border-color: #6f93dd;
   }
-  .btn:active,
-  .btn[aria-pressed="true"] {
-    transform: translateY(3px);
-    box-shadow:
-      inset -2px -2px 0 var(--color-cream-3),
-      0 0 0 var(--color-line);
+  .btn:active {
+    background: var(--color-navy-2);
   }
-  .btn[aria-pressed="true"] {
+  .btn[aria-pressed="true"],
+  .btn.bg-yellow {
     background: var(--color-yellow);
-    color: var(--color-line);
+    border-color: var(--color-yellow);
+    color: var(--plate-ink);
   }
   .btn:disabled {
     cursor: not-allowed;
     opacity: 0.5;
-    transform: none;
   }
   .btn:focus-visible,
-  .field:focus-visible {
-    outline: 3px solid var(--color-blue);
-    outline-offset: 1px;
+  .field:focus-visible,
+  button.panel:focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 2px;
   }
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 0 6px 1px;
-    border: 2px solid var(--color-line);
-    background: var(--c, var(--color-cream-2));
+    font-size: 11px;
+    line-height: 18px;
+    padding: 0 6px;
+    border-radius: 3px;
+    background: var(--c, var(--color-cream-3));
     color: var(--color-ink);
-  }
-  /* A chip with its own colour (--c) is a bright plate: dark text in every theme. */
-  .chip[style*="--c"] {
-    color: var(--color-line);
     white-space: nowrap;
+  }
+  .chip[style*="--c"],
+  .chip.bg-yellow {
+    color: var(--plate-ink);
   }
   .chip-dot::before {
     content: "";
@@ -153,57 +144,57 @@ html[data-font] .font-term {
     background: currentColor;
   }
   .field {
-    border: 3px solid var(--color-line);
-    background: var(--color-paper);
+    border: 1.5px solid var(--color-line);
+    border-radius: 4px;
+    background: var(--color-navy-2);
     color: var(--color-ink);
     padding: 2px 8px;
-    font-size: 15px;
+    font-size: 14px;
     width: 100%;
     min-width: 0;
   }
-  /* Inputs and dropdowns share one height so labels in a row line up. */
   input.field,
   select.field {
-    height: 2.25rem;
+    height: 2rem;
   }
   .kbd {
     font-family: var(--font-term);
-    font-size: 16px;
-    border: 2px solid var(--color-line);
-    padding: 0 4px;
-    background: var(--color-paper);
+    font-size: 11px;
+    border: 1.5px solid var(--color-line);
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: var(--color-muted);
   }
 }
 
-/* Night: the same office after dark. Panels go deep indigo, text goes light, outlines stay
-   dark, and the bright game colours stay bright (they're the lights). */
-:root[data-theme="night"] {
-  --color-ink: #f2ecff;
-  --color-line: #0d0b1f;
-  --color-cream: #2a2550;
-  --color-cream-2: #221e45;
-  --color-cream-3: #191632;
-  --color-paper: #332d5e;
-  --color-bevel: rgba(255, 255, 255, 0.1);
-  --color-muted: #b8acd8;
-  --color-grass: #1a2a2a;
-  --color-warn-soft: #3b3222;
-  --color-danger-soft: #45213a;
-  --color-ok-soft: #1d3b34;
-  --color-warn: #ffc56b;
+:root {
+  --plate-ink: #0a1230; /* text on a bright plate */
   color-scheme: dark;
+  accent-color: var(--color-yellow);
+  caret-color: var(--color-yellow);
 }
-/* Text on a bright plate stays dark in Night, whatever text colour the element asked for. */
-:root[data-theme="night"] .text-red {
-  color: #ff6b8f;
+::selection {
+  background: var(--color-yellow);
+  color: var(--plate-ink);
 }
-:root[data-theme="night"] :is(.bg-yellow, .bg-blue, .bg-green, .bg-orange, .bg-pink, .bg-red, .bg-lav) {
-  color: var(--color-line);
+/* Departure Mono has one weight; emphasis comes from colour and size. */
+b, strong, .font-bold, .font-semibold {
+  font-weight: 400;
+}
+:is(.bg-yellow, .bg-blue, .bg-green, .bg-orange, .bg-pink, .bg-red, .bg-lav) {
+  color: var(--plate-ink);
+}
+.border-\[3px\],
+.border-2 {
+  border-width: 1.5px;
+}
+.border-\[3px\] {
+  border-radius: 4px;
 }
 
 /* Secondary text on a bright plate (a pressed button, a coloured chip) is dark in every theme. */
 :is(.btn[aria-pressed="true"], .bg-yellow, .bg-blue, .bg-green, .bg-orange, .bg-pink, .chip[style*="--c"]) .text-muted {
-  color: color-mix(in srgb, var(--color-line) 78%, transparent);
+  color: color-mix(in srgb, var(--plate-ink) 78%, transparent);
 }
 
 @keyframes blink {
@@ -218,7 +209,7 @@ html[data-font] .font-term {
   width: 8px;
   height: 8px;
   background: var(--color-green);
-  box-shadow: 0 0 0 2px var(--color-line);
+  border-radius: 50%;
   animation: blink 1s steps(1) infinite;
 }
 
@@ -240,4 +231,43 @@ html[data-font] .font-term {
 .xterm .xterm-viewport {
   scrollbar-width: thin;
   scrollbar-color: #3b4a7a transparent;
+}
+
+:root[data-look="ghostlight"] {
+  --color-line: #2c6a60;
+  --color-paper: #0d2a28;
+  --color-cream: #081b1a;
+  --color-cream-2: #103330;
+  --color-cream-3: #17433f;
+  --color-ink: #e2f7ef;
+  --color-snow: #e2f7ef;
+  --color-muted: #8bbdb0;
+  --color-navy: #0b2724;
+  --color-navy-2: #061514;
+  --color-yellow: #ffb066;
+  --color-blue: #2fe0b0;
+  --plate-ink: #04201b;
+}
+:root[data-look="daybreak"] {
+  --color-line: #7587bd;
+  --color-paper: #ffffff;
+  --color-cream: #f3f5fc;
+  --color-cream-2: #e3e8f6;
+  --color-cream-3: #d3daf0;
+  --color-ink: #17224a;
+  --color-snow: #17224a;
+  --color-muted: #55628f;
+  --color-navy: #e3e8f6;
+  --color-navy-2: #ffffff;
+  --color-red: #c81e42;
+  --color-warn-soft: #ffe9c2;
+  --color-warn: #8a5200;
+  --color-danger-soft: #ffdfe5;
+  --color-ok-soft: #d8f3e2;
+  --plate-ink: #0a1230;
+  color-scheme: light;
+}
+/* The bright icon colours are made for dark panels. */
+:root[data-look="daybreak"] .feed-icon {
+  filter: brightness(0.62) saturate(1.4);
 }

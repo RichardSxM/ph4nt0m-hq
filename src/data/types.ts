@@ -38,7 +38,7 @@ export interface AgentConfig {
   cli: AgentCli;
   model: string; // optional start model ("" = the CLI's default; users can switch with /model)
   mode: AgentMode;
-  color: string; // hex, used for the robot, owner dots and chips
+  color: string; // hex, used for the phantom, owner dots and chips
   skills: string[];
   roleMd: string; // contents of ROLE.md
   sandbox: SandboxSettings;
@@ -83,14 +83,14 @@ export interface WorkflowConfig {
 }
 
 export interface ProjectConfig {
-  /** Fixed once created: names sandboxes, tmux sessions and ~/.jsmhq/<id>. Renaming the project never changes it. */
+  /** Fixed once created: names sandboxes, tmux sessions and ~/.ph4nt0m-hq/<id>. Renaming the project never changes it. */
   id: string; // "askwell"
   name: string; // "Askwell"
-  repo: string; // "jsmastery-pro/askwell"
+  repo: string; // "you/askwell"
   path: string; // "~/developer/askwell"
   hqPort: number; // port sandboxes use to reach HQ via host.docker.internal
   exportPlan?: boolean; // also write the plan to docs/plan.md
-  officeName?: string; // the sign on the office wall; empty = "JSM HQ"
+  officeName?: string; // the sign on the office wall; empty = "PH4NT0M HQ"
 }
 
 export interface HqConfig {
